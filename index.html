@@ -4,764 +4,630 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A Garden For You</title>
-
+<meta name="theme-color" content="#09070d">
+<title>A Little Garden</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap');
-
-*{box-sizing:border-box;margin:0;padding:0}
-
-body{
- background:#05050b;
- color:white;
- font-family:'VT323',monospace;
- overflow:hidden;
-}
-
-.page{
- display:none;
- width:100%;
- height:100dvh;
- min-height:550px;
- position:relative;
- overflow:hidden;
- background:radial-gradient(ellipse at center,#191222,#080711 65%,#030308);
- align-items:center;
- justify-content:center;
- flex-direction:column;
- padding:20px;
-}
-
-.page.active{
- display:flex;
- animation:fadeIn 1s ease;
-}
-
-@keyframes fadeIn{
- from{opacity:0}
- to{opacity:1}
-}
-
-canvas#scene{
- position:absolute;
- inset:0;
- width:100%;
- height:100%;
- pointer-events:none;
-}
-
-.heading{
- position:absolute;
- top:7%;
- z-index:4;
- text-align:center;
- font-family:'Press Start 2P',monospace;
- font-size:clamp(10px,2.8vw,15px);
- line-height:2.1;
- color:#ffe8f5;
- text-shadow:0 0 15px #ff83c8;
-}
-
-.subheading{
- font-family:'VT323',monospace;
- font-size:23px;
- color:#e8b3d4;
- margin-top:8px;
-}
-
-.bouquet-stage{
- position:relative;
- width:min(95vw,570px);
- height:min(75vh,570px);
- display:flex;
- align-items:center;
- justify-content:center;
- margin-top:30px;
-}
-
-#bouquet{
- width:100%;
- height:100%;
- overflow:visible;
-}
-
-.orb{
- position:absolute;
- width:180px;
- height:180px;
- border-radius:50%;
- background:#fa55b4;
- opacity:.12;
- filter:blur(75px);
- animation:orb 4s ease-in-out infinite alternate;
-}
-
-@keyframes orb{
- to{transform:scale(1.7);opacity:.23}
-}
-
-.bottom-message{
- position:absolute;
- bottom:8%;
- width:94%;
- z-index:4;
- text-align:center;
- color:#ff9ed6;
- text-shadow:0 0 12px #ff4eb2;
- font-size:clamp(17px,4vw,23px);
-}
-
-.bottom-message .pixel{
- font-family:'Press Start 2P',monospace;
- font-size:clamp(8px,2.3vw,12px);
- line-height:2.2;
-}
-
-.bottom-message p{
- margin-top:5px;
- font-size:23px;
- color:#f8d5e9;
-}
-
-.action{
- position:absolute;
- bottom:2%;
- z-index:10;
- border:1px solid #ff9ed6;
- color:#ffd6eb;
- background:rgba(255,105,190,.12);
- padding:12px 18px;
- font-family:'Press Start 2P',monospace;
- font-size:9px;
- cursor:pointer;
- transition:.3s;
- box-shadow:0 0 15px #ff69b433;
-}
-
-.action:hover{
- background:#ff9ed6;
- color:#190d19;
- box-shadow:0 0 30px #ff69c5;
- transform:translateY(-3px);
-}
-
-.sound{
- position:absolute;
- top:15px;
- right:15px;
- z-index:20;
- background:#211528;
- color:#ffb4df;
- border:1px solid #d77bb5;
- padding:9px 12px;
- font-family:'VT323',monospace;
- font-size:19px;
- cursor:pointer;
-}
-
-/* SECOND PAGE */
-
-#page2{
- overflow-y:auto;
- justify-content:flex-start;
- padding-top:55px;
- padding-bottom:90px;
-}
-
-.letter-heading{
- z-index:3;
- font-family:'Press Start 2P',monospace;
- font-size:clamp(11px,3vw,16px);
- color:#ffaddd;
- text-align:center;
- line-height:2.1;
- margin:15px 0 25px;
- text-shadow:0 0 15px #ff69bd;
-}
-
-.letter{
- z-index:3;
- position:relative;
- width:min(92%,480px);
- padding:25px;
- background:rgba(255,180,220,.055);
- border:1px solid #b96b9f;
- box-shadow:0 0 25px #ed79bd25,inset 0 0 20px #ff91d10b;
- backdrop-filter:blur(7px);
-}
-
-.letter:before{
- content:"";
- position:absolute;
- inset:6px;
- border:1px dashed #d58ab8;
- pointer-events:none;
- opacity:.5;
-}
-
-.letter h2{
- font-family:'Press Start 2P',monospace;
- font-size:11px;
- line-height:2;
- color:#ffb4dc;
- margin-bottom:18px;
-}
-
-.letter p{
- color:#f9dfed;
- font-size:23px;
- line-height:1.45;
- margin-bottom:15px;
-}
-
-.letter .signature{
- color:#ffaddd;
- margin-top:25px;
-}
-
-.cat-floor{
- position:fixed;
- bottom:5px;
- left:0;
- width:100%;
- height:55px;
- pointer-events:none;
- z-index:8;
- overflow:hidden;
-}
-
-.cat{
- position:absolute;
- left:-60px;
- bottom:0;
- width:45px;
- height:40px;
- animation:catWalk 13s linear infinite;
-}
-
-.cat:nth-child(2){
- animation-duration:17s;
- animation-delay:-6s;
- transform:scale(.8);
-}
-
-.cat:nth-child(3){
- animation-duration:20s;
- animation-delay:-12s;
- transform:scale(.65);
-}
-
-@keyframes catWalk{
- from{left:-60px}
- to{left:110%}
-}
-
-.cat .body{
- position:absolute;
- width:25px;
- height:15px;
- top:13px;
- left:9px;
- background:#f3b2d7;
- box-shadow:
- -5px 5px #f3b2d7,
- 5px 5px #f3b2d7,
- 0 5px #f3b2d7;
-}
-
-.cat .ears{
- position:absolute;
- width:8px;
- height:10px;
- left:10px;
- top:5px;
- background:#f3b2d7;
- box-shadow:16px 0 #f3b2d7;
-}
-
-.cat .face{
- position:absolute;
- top:17px;
- left:15px;
- width:3px;
- height:3px;
- background:#291527;
- box-shadow:10px 0 #291527;
-}
-
-.cat .legs{
- position:absolute;
- width:6px;
- height:9px;
- left:11px;
- top:29px;
- background:#d88bb8;
- box-shadow:15px 0 #d88bb8;
- animation:catLeg .22s infinite alternate;
-}
-
-@keyframes catLeg{
- to{transform:translateY(-4px)}
-}
-
-.back{
- position:relative;
- z-index:10;
- margin-top:22px;
-}
-
-@media(max-height:700px){
- .heading{top:3%}
- .bouquet-stage{height:58vh;margin-top:35px}
- .bottom-message{bottom:7%}
- .letter{padding:18px}
- .letter p{font-size:20px}
-}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;min-height:100%;background:#09070d;color:#f8eaf1}
+body{font-family:Georgia,serif;overflow-x:hidden}
+.page{display:none;position:relative;min-height:100svh;width:100%;overflow:hidden;align-items:center;justify-content:center;flex-direction:column;padding:35px 16px 86px;background:radial-gradient(ellipse at 50% 42%,#261a29 0%,#120e18 48%,#07060b 100%)}
+.page.active{display:flex;animation:appear .8s ease}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+#particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.top{z-index:2;text-align:center}
+.eyebrow{font:10px/1.8 monospace;letter-spacing:.24em;text-transform:uppercase;color:#e8aec9}
+h1{margin:7px 0;color:#fff0f6;font-size:clamp(24px,5vw,39px);letter-spacing:.05em;text-shadow:0 0 22px #ec9cc2}
+.subtitle{font-style:italic;color:#dcb8cb;font-size:18px}
+.scene{position:relative;z-index:1;width:min(94vw,650px);height:min(68vh,650px);min-height:340px;margin:0 auto}
+#bouquet{width:100%;height:100%;display:block}
+.caption{z-index:2;text-align:center;margin:-3px 0 17px;color:#f2c4d8;text-shadow:0 0 12px #e58ab6}
+.caption strong{display:block;font:700 clamp(9px,2vw,12px)/2 monospace;letter-spacing:.08em}
+.caption span{font:italic 18px Georgia,serif;color:#f6e8ee}
+button{position:relative;z-index:4;border:1px solid #d99ab8;background:#241824;color:#f8dce9;padding:13px 18px;font:700 10px monospace;letter-spacing:.04em;cursor:pointer;transition:.2s}
+button:hover{background:#57364b;box-shadow:0 0 22px #ec9bc455;transform:translateY(-2px)}
+button:focus-visible{outline:2px solid white;outline-offset:4px}
+#music{position:absolute;right:14px;top:14px;z-index:5;padding:10px 12px;font-size:9px}
+.note{position:absolute;bottom:12px;z-index:2;color:#a98a9b;font:11px monospace;text-align:center}
+#letterPage{justify-content:flex-start;padding-top:48px}
+.letterTitle{z-index:2;text-align:center;font-size:clamp(19px,4vw,28px);letter-spacing:.06em;color:#ffeaf3;text-shadow:0 0 18px #e98bb8;margin:0 0 24px}
+.letter{position:relative;z-index:2;width:min(92vw,570px);padding:clamp(22px,5vw,38px);border:1px solid #b77d9c;background:linear-gradient(145deg,#261b27ee,#17121bed);box-shadow:0 18px 55px #0008,0 0 30px #e98bb822}
+.letter:before{content:"";position:absolute;inset:7px;border:1px solid #9c6b85;opacity:.5;pointer-events:none}
+.letter h2{font:700 11px monospace;color:#f0b5d0;letter-spacing:.1em;margin:0 0 20px}
+.letter p{position:relative;color:#f2e4e9;font:17px/1.72 Georgia,serif;margin:0 0 15px}
+.letter .signoff{color:#eeb2ce;font-style:italic;margin-top:24px}
+.cat-track{position:fixed;bottom:4px;left:0;width:100%;height:46px;z-index:3;pointer-events:none;overflow:hidden}
+.cat{position:absolute;bottom:0;left:-60px;width:42px;height:34px;animation:walk 18s linear infinite}
+.cat:nth-child(2){animation-delay:-7s;animation-duration:22s;transform:scale(.8)}
+.cat:nth-child(3){animation-delay:-13s;animation-duration:25s;transform:scale(.65)}
+@keyframes walk{from{left:-60px}to{left:calc(100% + 60px)}}
+.cat i{position:absolute;display:block}
+.cat .body{left:9px;top:12px;width:23px;height:14px;background:#e8b7d0;box-shadow:-5px 4px #e8b7d0,5px 4px #e8b7d0}
+.cat .ears{left:10px;top:4px;width:8px;height:10px;background:#e8b7d0;box-shadow:15px 0 #e8b7d0}
+.cat .eyes{left:15px;top:16px;width:3px;height:3px;background:#382333;box-shadow:10px 0 #382333}
+.cat .feet{left:11px;top:26px;width:6px;height:8px;background:#ce8eae;box-shadow:14px 0 #ce8eae;animation:feet .22s infinite alternate}
+@keyframes feet{to{transform:translateY(-3px)}}
+.back{margin:24px 0 55px}
+@media(max-height:680px){.scene{height:55vh;min-height:270px}.page{padding-top:22px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style>
 </head>
-
 <body>
 
-<!-- PAGE ONE -->
-
-<section class="page active" id="page1">
-
- <canvas id="scene"></canvas>
-
- <button class="sound" id="soundButton" onclick="toggleSound()">
- SOUND: OFF
- </button>
-
- <div class="heading">
-  A LITTLE GARDEN
-  <div class="subheading">made just for you</div>
+<section class="page active" id="home">
+ <canvas id="particles"></canvas>
+ <button id="music" type="button" aria-pressed="false">♫ MUSIC: OFF</button>
+ <header class="top">
+  <div class="eyebrow">a little something</div>
+  <h1>A LITTLE GARDEN</h1>
+  <div class="subtitle">a bouquet, just for you</div>
+ </header>
+ <div class="scene"><canvas id="bouquet"></canvas></div>
+ <div class="caption">
+  <strong>IF I COULD GIVE YOU A GARDEN...</strong>
+  <span>I'd fill it with the prettiest flowers.</span>
  </div>
-
- <div class="bouquet-stage">
-  <div class="orb"></div>
-  <canvas id="bouquet"></canvas>
- </div>
-
- <div class="bottom-message">
-  <div class="pixel">IF I COULD GIVE YOU A GARDEN...</div>
-  <p>I'd fill it with the prettiest flowers.</p>
- </div>
-
- <button class="action" onclick="openLetter()">
- OPEN YOUR LETTER &gt;
- </button>
-
+ <button id="open" type="button">OPEN YOUR LETTER&nbsp; ›</button>
+ <div class="note">a small reminder that you are appreciated</div>
 </section>
 
-
-<!-- PAGE TWO -->
-
-<section class="page" id="page2">
-
- <canvas id="scene2"></canvas>
-
- <div class="letter-heading">
-  A LITTLE LETTER
-  <div class="subheading">from the heart</div>
+<section class="page" id="letterPage">
+ <canvas id="particles2"></canvas>
+ <h1 class="letterTitle">A LETTER OF APPRECIATION</h1>
+ <article class="letter">
+  <h2>DEAR YOU,</h2>
+  <p>I wanted to make something special to remind you how much you are appreciated.</p>
+  <p>Thank you for the kindness, the little things, and the moments that make ordinary days feel a little brighter.</p>
+  <p>You may not always realize how much your presence and your efforts mean. Even the smallest gestures can leave a lasting impression.</p>
+  <p>I hope life brings you beautiful opportunities, peaceful days, and countless reasons to smile. You deserve all the good things you give to others.</p>
+  <p class="signoff">With sincere appreciation,<br>Someone who is grateful for you.</p>
+ </article>
+ <div class="cat-track" aria-hidden="true">
+  <div class="cat"><i class="ears"></i><i class="body"></i><i class="eyes"></i><i class="feet"></i></div>
+  <div class="cat"><i class="ears"></i><i class="body"></i><i class="eyes"></i><i class="feet"></i></div>
+  <div class="cat"><i class="ears"></i><i class="body"></i><i class="eyes"></i><i class="feet"></i></div>
  </div>
-
- <div class="letter">
-
-  <h2>Dear You,</h2>
-
-  <p>
-   I wanted to make something special to remind
-   you how much you are appreciated.
-  </p>
-
-  <p>
-   Thank you for the kindness, the little things,
-   the memories, and the moments that make
-   ordinary days feel a little brighter.
-  </p>
-
-  <p>
-   You may not always realize how much the
-   things you do mean to the people around you.
-   Even the smallest gestures can leave
-   a lasting impression.
-  </p>
-
-  <p>
-   I hope you continue finding reasons to smile,
-   opportunities to grow, and moments that
-   make you genuinely happy.
-  </p>
-
-  <p>
-   You deserve beautiful things, peaceful days,
-   and all the good things life has to offer.
-  </p>
-
-  <p class="signature">
-   With sincere appreciation,<br>
-   Someone who is grateful for you.
-  </p>
-
- </div>
-
- <div class="cat-floor">
-
-  <div class="cat">
-   <div class="ears"></div>
-   <div class="body"></div>
-   <div class="face"></div>
-   <div class="legs"></div>
-  </div>
-
-  <div class="cat">
-   <div class="ears"></div>
-   <div class="body"></div>
-   <div class="face"></div>
-   <div class="legs"></div>
-  </div>
-
-  <div class="cat">
-   <div class="ears"></div>
-   <div class="body"></div>
-   <div class="face"></div>
-   <div class="legs"></div>
-  </div>
-
- </div>
-
- <button class="action back" onclick="goBack()">
- &lt; BACK TO GARDEN
- </button>
-
+ <button class="back" id="back" type="button">‹ BACK TO THE FLOWERS</button>
 </section>
-
 
 <script>
+"use strict";
 
-/* =================================
-   3D PARTICLE BOUQUET
-================================= */
+/* PAGE NAVIGATION */
+const home=document.getElementById("home");
+const letterPage=document.getElementById("letterPage");
+
+document.getElementById("open").addEventListener("click",()=>{
+ home.classList.remove("active");
+ letterPage.classList.add("active");
+ window.scrollTo(0,0);
+});
+
+document.getElementById("back").addEventListener("click",()=>{
+ letterPage.classList.remove("active");
+ home.classList.add("active");
+ window.scrollTo(0,0);
+});
+
+/* 3D VOXEL BOUQUET */
 
 const canvas=document.getElementById("bouquet");
 const ctx=canvas.getContext("2d");
 
-let W,H;
-let points=[];
-let angle=0;
+let cw=0,ch=0,dpr=1,voxels=[];
 
-function resize(){
- const rect=canvas.getBoundingClientRect();
- const dpr=Math.min(devicePixelRatio||1,2);
- W=rect.width;
- H=rect.height;
- canvas.width=W*dpr;
- canvas.height=H*dpr;
+function resizeBouquet(){
+ const r=canvas.getBoundingClientRect();
+ dpr=Math.min(devicePixelRatio||1,2);
+ cw=r.width;
+ ch=r.height;
+ canvas.width=Math.round(cw*dpr);
+ canvas.height=Math.round(ch*dpr);
  ctx.setTransform(dpr,0,0,dpr,0,0);
 }
 
-window.addEventListener("resize",resize);
-resize();
+new ResizeObserver(resizeBouquet).observe(canvas);
 
-function addPoint(x,y,z,color,size=1.5){
- points.push({x,y,z,color,size});
+function block(x,y,z,color,size=3.8){
+ voxels.push({x,y,z,color,size});
 }
 
-function random(a,b){
+function rand(a,b){
  return a+Math.random()*(b-a);
 }
 
-/* FLOWER PETALS */
+function lineVox(x1,y1,z1,x2,y2,z2,color,size=3.5,step=3){
+ const n=Math.max(2,Math.ceil(Math.hypot(x2-x1,y2-y1,z2-z1)/step));
 
-function makeFlower(cx,cy,cz,color,petalCount=8,size=15){
+ for(let i=0;i<=n;i++){
+  let t=i/n;
+  block(
+   x1+(x2-x1)*t+rand(-.6,.6),
+   y1+(y2-y1)*t+rand(-.6,.6),
+   z1+(z2-z1)*t,
+   color,size
+  );
+ }
+}
 
- for(let p=0;p<petalCount;p++){
+function leaf(cx,cy,cz,dx,dy,dz,color="#4d9b68"){
+ const n=12;
 
-  let a=p*Math.PI*2/petalCount;
+ for(let i=0;i<n;i++){
+  let t=i/(n-1);
+  let width=Math.sin(t*Math.PI)*8+1;
 
-  let px=cx+Math.cos(a)*size*.57;
-  let py=cy+Math.sin(a)*size*.57;
+  for(let j=-2;j<=2;j++){
+   block(
+    cx+dx*t+j*width*.32,
+    cy+dy*t+Math.abs(j)*1.1,
+    cz+dz*t+j*.7,
+    color,3.6
+   );
+  }
+ }
+}
 
-  for(let i=0;i<105;i++){
+function petalDisk(cx,cy,cz,rx,ry,colors,step=4){
+ for(let x=-rx;x<=rx;x+=step){
+  for(let y=-ry;y<=ry;y+=step){
+   const q=(x*x)/(rx*rx)+(y*y)/(ry*ry);
 
-   let r=Math.sqrt(Math.random());
-   let t=random(0,Math.PI*2);
+   if(q<=1 && Math.random()>.10){
+    block(
+     cx+x+rand(-.6,.6),
+     cy+y+rand(-.6,.6),
+     cz+rand(-1.4,1.4),
+     colors[Math.floor(Math.random()*colors.length)],
+     rand(3.2,4.5)
+    );
+   }
+  }
+ }
+}
 
-   let x=px+Math.cos(t)*r*size*.46;
-   let y=py+Math.sin(t)*r*size*.46;
+/* PINK ROSES */
 
-   let z=cz+random(-4,4);
+function rose(cx,cy,cz,scale=1){
+ const shades=[
+  "#e98eae","#f3a9c4","#f8bfd2",
+  "#d9789e","#ffe0e9"
+ ];
 
-   addPoint(x,y,z,
-    Math.random()<.2?"#ffd5eb":color,
-    random(1.1,2.2)
+ for(let ring=3;ring>=0;ring--){
+  const radius=(ring+1)*5.3*scale;
+  const count=ring===3?10:8;
+
+  for(let p=0;p<count;p++){
+   const a=p*Math.PI*2/count+(ring%2)*.28;
+   const px=cx+Math.cos(a)*radius;
+   const py=cy+Math.sin(a)*radius*.78;
+
+   petalDisk(
+    px,py,cz+ring*1.25,
+    5.4*scale,4.8*scale,
+    shades,3.6
    );
   }
  }
 
- /* FLOWER CENTER */
-
- for(let i=0;i<65;i++){
-  let a=random(0,Math.PI*2);
-  let r=Math.sqrt(Math.random())*size*.22;
-
-  addPoint(
-   cx+Math.cos(a)*r,
-   cy+Math.sin(a)*r,
-   cz+random(-3,3),
-   "#ffe4a0",
-   random(1.5,2.5)
+ for(let i=0;i<18;i++){
+  const a=i*2.4;
+  block(
+   cx+Math.cos(a)*i*.25,
+   cy+Math.sin(a)*i*.22,
+   cz+4,
+   shades[i%shades.length],3.5
   );
  }
 }
 
-/* GREEN LEAVES */
+/* WHITE DAISIES */
 
-function leaf(x,y,z,side){
+function daisy(cx,cy,cz,scale=1){
+ const white=["#fff4e9","#f7e8df","#fffaf3","#e9d6df"];
 
- for(let i=0;i<100;i++){
-  let t=Math.random();
-  let width=Math.sin(t*Math.PI)*9;
+ for(let p=0;p<12;p++){
+  const a=p*Math.PI*2/12;
+  const px=cx+Math.cos(a)*11*scale;
+  const py=cy+Math.sin(a)*10*scale;
 
-  addPoint(
-   x+side*t*25+random(-width,width),
-   y-t*19+random(-2,2),
-   z+random(-3,3),
-   Math.random()>.5?"#54bd80":"#28784f",
-   random(1.2,2)
+  petalDisk(
+   px,py,cz,
+   5.8*scale,3.6*scale,
+   white,3.5
+  );
+ }
+
+ petalDisk(
+  cx,cy,cz+3,4.5*scale,4.5*scale,
+  ["#eab84f","#f8d77b","#d99b38"],3
+ );
+}
+
+/* SMALL FLOWERS */
+
+function smallBloom(cx,cy,cz,color="#fff0e8",scale=1){
+ for(let p=0;p<5;p++){
+  const a=p*Math.PI*2/5;
+  block(
+   cx+Math.cos(a)*3.4*scale,
+   cy+Math.sin(a)*3.4*scale,
+   cz,color,3.2
+  );
+ }
+ block(cx,cy,cz+2,"#e8bd70",2.8);
+}
+
+/* PURPLE LAVENDER */
+
+function lavender(x,y,z,lean=0){
+ lineVox(
+  x,y+25,z,x+lean,y-25,z,
+  "#477e58",3.1,3
+ );
+
+ for(let i=0;i<9;i++){
+  const yy=y+19-i*5.2;
+  const xx=x+lean*(1-i/9);
+
+  for(let side=-1;side<=1;side++){
+   block(
+    xx+side*3.2,yy,z+side*.8,
+    ["#9271b0","#aa89c5","#80629e"][Math.abs(side)],
+    3.5
+   );
+  }
+ }
+}
+
+/* KRAFT PAPER WRAPPING */
+
+function makeWrapper(){
+ const paper=[
+  "#a96f43","#bd8758",
+  "#c9986b","#d4a477","#98633e"
+ ];
+
+ for(let y=2;y<=91;y+=3.8){
+  const t=y/91;
+  const half=42*(1-t)+13;
+
+  for(let x=-half;x<=half;x+=3.8){
+   if(Math.random()<.10)continue;
+
+   const frontZ=16+Math.abs(x)*.12;
+   const fold=Math.sin(x*.12+y*.07)*2.2;
+
+   block(
+    x,y,frontZ+fold,
+    paper[Math.floor(Math.random()*paper.length)],4
+   );
+
+   if(Math.abs(x)>half-5){
+    block(x,y,frontZ+3,"#e0b88d",3.8);
+   }
+  }
+ }
+
+ for(let side of [-1,1]){
+  for(let i=0;i<13;i++){
+   let t=i/12;
+
+   lineVox(
+    side*(36-18*t),4+t*18,18,
+    side*(20-7*t),24+t*8,23,
+    "#d4a477",3.8,3
+   );
+  }
+ }
+
+ for(let side of [-1,1]){
+  lineVox(
+   side*35,12,19,
+   side*8,89,20,
+   "#875532",2.7,4
   );
  }
 }
 
-/* FLOWER STEMS */
+/* CREAM RIBBON AND BOW */
 
-function stem(x1,y1,x2,y2){
+function makeRibbon(){
 
- for(let i=0;i<180;i++){
-  let t=Math.random();
+ for(let x=-23;x<=23;x+=3.5){
+  for(let z=12;z<=26;z+=3.5){
+   block(
+    x,66+Math.sin(x*.12)*1.4,z,
+    "#ead8bd",4
+   );
+  }
+ }
 
-  addPoint(
-   x1+(x2-x1)*t+random(-1.5,1.5),
-   y1+(y2-y1)*t,
-   random(-5,5),
-   Math.random()>.5?"#62c77e":"#347e55",
-   random(1,2)
+ function loop(side){
+  for(let i=0;i<=42;i++){
+   const t=i/42*Math.PI*2;
+   const x=side*(7+15*Math.sin(t));
+   const y=65-10*Math.sin(t)*Math.cos(t);
+   const z=25+7*Math.cos(t);
+
+   block(x,y,z,"#f2e5d0",4.5);
+   block(x+side*1.8,y,z+1,"#ddc6a9",3.2);
+  }
+ }
+
+ loop(-1);
+ loop(1);
+
+ for(let x=-4;x<=4;x+=2.5){
+  for(let y=62;y<=70;y+=2.5){
+   block(x,y,33,"#fff0dc",3.8);
+  }
+ }
+
+ for(let i=0;i<19;i++){
+  let t=i/18;
+
+  lineVox(
+   -5-t*8,69+t*29,25,
+   -8-t*8,69+t*29,25,
+   "#ead8bd",4,3
+  );
+
+  lineVox(
+   5+t*8,69+t*29,26,
+   8+t*8,69+t*29,26,
+   "#f4e8d7",4,3
   );
  }
 }
 
-/* WRAPPING PAPER CONE */
-
-function wrapper(){
-
- for(let i=0;i<1500;i++){
-
-  let y=random(25,105);
-  let width=5+(y-25)*.40;
-  let x=random(-width,width);
-  let z=random(-10,10);
-
-  addPoint(
-   x,y,z,
-   Math.random()>.5?"#e78ebd":"#ffc3e2",
-   random(1.3,2.2)
-  );
- }
-
- /* PAPER EDGE */
-
- for(let i=0;i<240;i++){
-  let x=random(-32,32);
-  addPoint(x,25,random(-10,10),"#ffe0f0",1.8);
- }
-}
-
-/* RIBBON BOW */
-
-function ribbonLoop(cx,cy,side,color){
-
- for(let i=0;i<750;i++){
-
-  let t=random(0,Math.PI*2);
-  let r=random(.2,1);
-
-  let x=cx+side*(Math.cos(t)*16*r+Math.sin(t)*5);
-  let y=cy+Math.sin(t)*9*r;
-
-  addPoint(x,y,random(7,12),color,random(1.4,2.5));
- }
-}
-
-function ribbonTail(side){
-
- for(let i=0;i<500;i++){
-
-  let t=Math.random();
-  let width=5*(1-t);
-
-  addPoint(
-   side*8+side*t*15+random(-width,width),
-   82+t*30,
-   random(-5,8),
-   Math.random()>.5?"#ffaad6":"#d95c9e",
-   random(1.3,2.2)
-  );
- }
-}
+/* BUILD THE WHOLE BOUQUET */
 
 function buildBouquet(){
+ voxels=[];
 
- points=[];
+ const stems=[
+  [-38,-19,-5,-13,68,8],
+  [-22,-38,2,-8,70,9],
+  [0,-47,-3,0,72,8],
+  [20,-36,7,8,70,10],
+  [39,-20,-4,14,69,7],
+  [-5,-13,12,-2,73,10],
+  [29,-52,-8,9,72,5],
+  [-43,-47,4,-12,71,7]
+ ];
 
- // Stems
- stem(-13,0,-7,74);
- stem(8,-2,7,78);
- stem(-30,10,-17,75);
- stem(29,12,18,75);
- stem(0,13,0,80);
+ stems.forEach(s=>
+  lineVox(...s.slice(0,6),"#398052",3.2,3)
+ );
 
- // Leaves
- leaf(-10,43,-4,-1);
- leaf(8,49,2,1);
- leaf(-23,47,2,-1);
- leaf(22,53,-2,1);
+ leaf(-21,35,4,-25,-20,-2);
+ leaf(14,38,2,27,-20,2);
+ leaf(-11,47,8,-20,-13,2);
+ leaf(9,43,9,19,-17,-2);
+ leaf(-34,26,1,-12,-15,2);
+ leaf(32,29,0,12,-17,-2);
 
- // Distinct flowers
- makeFlower(-24,-34,-4,"#f28abf",8,15);
- makeFlower(12,-39,4,"#d5a0ed",9,16);
- makeFlower(36,-12,-3,"#f7c2df",8,14);
- makeFlower(-42,-8,5,"#f4a3cf",8,15);
- makeFlower(0,-10,8,"#f4d08b",8,13);
- makeFlower(-10,12,-5,"#e66c9f",8,13);
+ rose(-29,-48,5,1.02);
+ daisy(-3,-66,13,1.0);
+ rose(27,-48,2,.96);
+ daisy(-42,-24,-2,.82);
+ rose(0,-27,18,.92);
+ daisy(43,-20,1,.82);
 
- // Small extra buds
- makeFlower(31,-45,0,"#e96e9e",6,8);
- makeFlower(-44,-47,0,"#ffd1e7",6,8);
+ petalDisk(
+  -15,-17,15,9,8,
+  ["#e994b5","#f4b4cc","#f9c9d8"],3.5
+ );
 
- // Wrapping
- wrapper();
+ petalDisk(
+  17,-13,16,9,8,
+  ["#e994b5","#f4b4cc","#f9c9d8"],3.5
+ );
 
- // Ribbon loops and tails
- ribbonLoop(-10,76,-1,"#f5a0d0");
- ribbonLoop(10,76,1,"#ffb6dc");
- ribbonTail(-1);
- ribbonTail(1);
+ for(let i=0;i<28;i++){
+  let x=rand(-53,53);
+  let y=rand(-67,-8);
+  let z=rand(-8,15);
 
- // Center knot
- for(let i=0;i<130;i++){
-  addPoint(
-   random(-4,4),
-   random(72,81),
-   random(9,14),
-   "#fff0f8",
-   2
-  );
+  if(Math.random()>.35){
+   smallBloom(
+    x,y,z,
+    Math.random()>.5?"#fff0e8":"#f5c5d7",
+    rand(.65,1)
+   );
+  }
  }
 
+ lavender(-48,-50,-10,-8);
+ lavender(48,-48,-12,8);
+ lavender(-17,-77,-14,-3);
+ lavender(16,-79,-14,4);
+
+ [[-29,-34,5],[-3,-52,13],[27,-34,2],
+  [-42,-13,-2],[0,-15,18],[43,-9,1]
+ ].forEach(([x,y,z])=>{
+  for(let i=0;i<7;i++){
+   block(
+    x+rand(-5,5),y+rand(-5,5),z-3,
+    "#4a9662",3.4
+   );
+  }
+ });
+
+ makeWrapper();
+ makeRibbon();
 }
 
 buildBouquet();
 
-/* =================================
-   SPINNING 3D PROJECTION
-================================= */
+/* 3D CUBE RENDERER */
 
-function renderBouquet(){
+function shade(hex,factor){
+ const n=parseInt(hex.slice(1),16);
 
- ctx.clearRect(0,0,W,H);
+ const r=Math.min(255,Math.max(0,((n>>16)&255)*factor));
+ const g=Math.min(255,Math.max(0,((n>>8)&255)*factor));
+ const b=Math.min(255,Math.max(0,(n&255)*factor));
 
- angle+=.008;
-
- const scale=Math.min(W/165,H/180)*1.45;
-
- let projected=[];
-
- for(const p of points){
-
-  let x=p.x*Math.cos(angle)-p.z*Math.sin(angle);
-  let z=p.x*Math.sin(angle)+p.z*Math.cos(angle);
-
-  let perspective=280/(280+z);
-
-  projected.push({
-   x:W/2+x*scale*perspective,
-   y:H/2+(p.y-18)*scale*perspective,
-   z:z,
-   color:p.color,
-   size:p.size*perspective*scale
-  });
- }
-
- projected.sort((a,b)=>a.z-b.z);
-
- for(const p of projected){
-
-  ctx.globalAlpha=.75+Math.random()*.25;
-  ctx.shadowBlur=5;
-  ctx.shadowColor=p.color;
-  ctx.fillStyle=p.color;
-
-  let s=Math.max(.8,p.size);
-
-  ctx.fillRect(p.x,p.y,s,s);
- }
-
- ctx.globalAlpha=1;
- ctx.shadowBlur=0;
-
- requestAnimationFrame(renderBouquet);
+ return `rgb(${r|0},${g|0},${b|0})`;
 }
 
-renderBouquet();
+function rotatePoint(x,y,z,a){
+ const c=Math.cos(a);
+ const s=Math.sin(a);
 
-/* =================================
-   BACKGROUND PARTICLES
-================================= */
+ return {
+  x:x*c-z*s,
+  y,
+  z:x*s+z*c
+ };
+}
 
-function backgroundParticles(canvasId){
+function render(){
+ const w=cw,h=ch;
 
- const c=document.getElementById(canvasId);
- const g=c.getContext("2d");
-
- let particles=[];
-
- function resizeBg(){
-  c.width=innerWidth;
-  c.height=innerHeight;
+ if(!w||!h){
+  requestAnimationFrame(render);
+  return;
  }
 
- resizeBg();
- window.addEventListener("resize",resizeBg);
+ ctx.clearRect(0,0,w,h);
 
- for(let i=0;i<100;i++){
-  particles.push({
-   x:Math.random()*innerWidth,
-   y:Math.random()*innerHeight,
-   s:Math.random()*2+.5,
-   speed:Math.random()*.5+.15,
-   phase:Math.random()*6
+ const angle=performance.now()*.00034;
+ const scale=Math.min(w/190,h/220)*1.02;
+ const f=560;
+ const cam=[];
+
+ const faces=[
+  {ids:[0,1,2,3],light:.77},
+  {ids:[4,7,6,5],light:1.16},
+  {ids:[0,4,5,1],light:.92},
+  {ids:[1,5,6,2],light:.83},
+  {ids:[2,6,7,3],light:.68},
+  {ids:[3,7,4,0],light:1.02}
+ ];
+
+ for(const v of voxels){
+  const p=rotatePoint(v.x,v.y+4,v.z,angle);
+  const size=v.size||4;
+  const hs=size/2;
+
+  const verts=[
+   [-hs,-hs,-hs],[hs,-hs,-hs],
+   [hs,hs,-hs],[-hs,hs,-hs],
+   [-hs,-hs,hs],[hs,-hs,hs],
+   [hs,hs,hs],[-hs,hs,hs]
+  ];
+
+  const projected=verts.map(([x,y,z])=>{
+   const rx=p.x+x;
+   const ry=p.y+y;
+   const rz=p.z+z;
+   const persp=f/(f+rz+210);
+
+   return {
+    x:w/2+rx*scale*persp,
+    y:h*.51+ry*scale*persp,
+    z:rz
+   };
+  });
+
+  cam.push({
+   z:p.z,
+   projected,
+   color:v.color,
+   faces
   });
  }
 
- function draw(){
+ cam.sort((a,b)=>a.z-b.z);
 
-  g.clearRect(0,0,c.width,c.height);
+ for(const cube of cam){
+  for(const face of cube.faces){
+   const pts=face.ids.map(i=>cube.projected[i]);
 
-  for(let p of particles){
+   ctx.beginPath();
+   ctx.moveTo(pts[0].x,pts[0].y);
 
-   p.y-=p.speed;
-   p.phase+=.025;
-
-   if(p.y<0){
-    p.y=c.height;
-    p.x=Math.random()*c.width;
+   for(let i=1;i<pts.length;i++){
+    ctx.lineTo(pts[i].x,pts[i].y);
    }
 
-   g.globalAlpha=.35+Math.sin(p.phase)*.3;
-   g.fillStyle="#ff9bd6";
-   g.shadowBlur=9;
-   g.shadowColor="#ff6abd";
-   g.fillRect(p.x,p.y,p.s,p.s);
+   ctx.closePath();
+   ctx.fillStyle=shade(cube.color,face.light);
+   ctx.fill();
+
+   ctx.strokeStyle="rgba(22,12,20,.13)";
+   ctx.lineWidth=.45;
+   ctx.stroke();
+  }
+ }
+
+ requestAnimationFrame(render);
+}
+
+render();
+
+/* FLOATING PARTICLES AND PETALS */
+
+function particleField(id){
+ const c=document.getElementById(id);
+ const g=c.getContext("2d");
+
+ let w=0,h=0,items=[];
+
+ function resize(){
+  const d=Math.min(devicePixelRatio||1,2);
+
+  w=c.clientWidth;
+  h=c.clientHeight;
+
+  c.width=w*d;
+  c.height=h*d;
+
+  g.setTransform(d,0,0,d,0,0);
+
+  items=Array.from({length:65},()=>({
+   x:Math.random()*w,
+   y:Math.random()*h,
+   r:Math.random()*1.8+.5,
+   v:Math.random()*.3+.08,
+   a:Math.random()*6.28,
+   p:Math.random()>.8
+  }));
+ }
+
+ resize();
+ new ResizeObserver(resize).observe(c);
+
+ function draw(){
+  g.clearRect(0,0,w,h);
+
+  for(const q of items){
+   q.y-=q.v;
+   q.a+=.012;
+   q.x+=Math.sin(q.a)*.14;
+
+   if(q.y<-8){
+    q.y=h+8;
+    q.x=Math.random()*w;
+   }
+
+   g.globalAlpha=.25+.5*(.5+.5*Math.sin(q.a*2));
+   g.fillStyle=q.p?"#e9a5c4":"#fff0f7";
+   g.shadowBlur=10;
+   g.shadowColor="#ee9bc3";
+
+   if(q.p){
+    g.save();
+    g.translate(q.x,q.y);
+    g.rotate(q.a);
+    g.fillRect(-2,-4,4,8);
+    g.restore();
+   }else{
+    g.fillRect(q.x,q.y,q.r,q.r);
+   }
   }
 
   g.globalAlpha=1;
@@ -773,119 +639,92 @@ function backgroundParticles(canvasId){
  draw();
 }
 
-backgroundParticles("scene");
-backgroundParticles("scene2");
+particleField("particles");
+particleField("particles2");
 
-/* =================================
-   EXTRA SPARKLES
-================================= */
-
-function sparkle(){
-
- const el=document.createElement("div");
-
- el.style.position="fixed";
- el.style.left=Math.random()*100+"vw";
- el.style.top=Math.random()*100+"vh";
- el.style.width="3px";
- el.style.height="3px";
- el.style.background="#fff0f8";
- el.style.boxShadow="0 0 12px #ff83ca";
- el.style.pointerEvents="none";
- el.style.zIndex="2";
-
- document.body.appendChild(el);
-
- el.animate([
-  {opacity:0,transform:"scale(0)"},
-  {opacity:1,transform:"scale(2)"},
-  {opacity:0,transform:"scale(0)"}
- ],{
-  duration:1400,
-  easing:"ease-in-out"
- }).onfinish=()=>el.remove();
-}
-
-setInterval(sparkle,180);
-
-/* =================================
-   SOUND EFFECTS
-================================= */
+/* ORIGINAL BACKGROUND MUSIC */
 
 let audio=null;
-let soundEnabled=false;
+let timer=null;
+let musicOn=false;
+let beat=0;
 
-function initAudio(){
+const melody=[
+ 523.25,659.25,783.99,659.25,
+ 587.33,698.46,880,698.46
+];
 
- if(!audio){
-  audio=new (window.AudioContext||window.webkitAudioContext)();
- }
+const chords=[
+ [261.63,329.63,392],
+ [220,261.63,329.63],
+ [174.61,220,261.63],
+ [196,246.94,293.66]
+];
 
- if(audio.state==="suspended") audio.resume();
-}
-
-function tone(freq,duration,volume=.035,type="sine"){
-
- if(!soundEnabled)return;
-
- initAudio();
-
- const osc=audio.createOscillator();
+function playNote(freq,start,duration,volume){
+ const o=audio.createOscillator();
  const gain=audio.createGain();
 
- osc.type=type;
- osc.frequency.setValueAtTime(freq,audio.currentTime);
+ o.type="sine";
+ o.frequency.value=freq;
 
- gain.gain.setValueAtTime(volume,audio.currentTime);
- gain.gain.exponentialRampToValueAtTime(
-  .001,audio.currentTime+duration
- );
+ gain.gain.setValueAtTime(.0001,start);
+ gain.gain.exponentialRampToValueAtTime(volume,start+.12);
+ gain.gain.setTargetAtTime(.0001,start+duration*.55,.4);
 
- osc.connect(gain);
+ o.connect(gain);
  gain.connect(audio.destination);
 
- osc.start();
- osc.stop(audio.currentTime+duration);
+ o.start(start);
+ o.stop(start+duration);
 }
 
-function chime(){
+function musicBeat(){
+ if(!musicOn)return;
 
- tone(523,.5,.035);
- setTimeout(()=>tone(659,.5,.03),130);
- setTimeout(()=>tone(784,.7,.025),260);
+ const now=audio.currentTime;
+
+ playNote(
+  melody[beat%melody.length],
+  now,1.8,.027
+ );
+
+ if(beat%4===0){
+  chords[(beat/4)%chords.length].forEach(n=>
+   playNote(n,now,3.4,.009)
+  );
+ }
+
+ beat++;
 }
 
-function toggleSound(){
+async function toggleMusic(){
+ if(!audio){
+  audio=new(window.AudioContext||window.webkitAudioContext)();
+ }
 
- soundEnabled=!soundEnabled;
+ if(audio.state==="suspended"){
+  await audio.resume();
+ }
 
- document.getElementById("soundButton").textContent=
- soundEnabled?"SOUND: ON":"SOUND: OFF";
+ musicOn=!musicOn;
 
- if(soundEnabled){
-  initAudio();
-  chime();
+ const b=document.getElementById("music");
+
+ b.textContent=musicOn?"♫ MUSIC: ON":"♫ MUSIC: OFF";
+ b.setAttribute("aria-pressed",String(musicOn));
+
+ if(musicOn){
+  musicBeat();
+  timer=setInterval(musicBeat,850);
+ }else{
+  clearInterval(timer);
+  timer=null;
  }
 }
 
-function openLetter(){
-
- tone(660,.3);
- setTimeout(()=>tone(880,.4),130);
-
- document.getElementById("page1").classList.remove("active");
- document.getElementById("page2").classList.add("active");
-}
-
-function goBack(){
-
- tone(500,.3);
-
- document.getElementById("page2").classList.remove("active");
- document.getElementById("page1").classList.add("active");
-}
+document.getElementById("music").addEventListener("click",toggleMusic);
 
 </script>
-
 </body>
 </html>
