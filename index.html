@@ -1,0 +1,672 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Something For You</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #080710;
+    color: white;
+    overflow-x: hidden;
+    font-family: 'VT323', monospace;
+}
+
+.page {
+    min-height: 100svh;
+    width: 100%;
+    position: relative;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 35px 18px;
+    background:
+      radial-gradient(ellipse at center, #211426 0%, #0b0913 65%, #05050b 100%);
+}
+
+.page.active {
+    display: flex;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* BACKGROUND */
+
+.stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: #ffb5e5;
+    box-shadow: 0 0 7px #ff80ce;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .1; transform: scale(.5); }
+    to { opacity: 1; transform: scale(1.8); }
+}
+
+.scanlines {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        transparent 0px,
+        transparent 3px,
+        rgba(255,255,255,.025) 4px
+    );
+}
+
+/* FIRST PAGE */
+
+.top-text {
+    z-index: 2;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.top-text h1 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(11px, 3vw, 17px);
+    line-height: 2;
+    color: #fff0fa;
+    text-shadow: 0 0 12px #ff8bcb;
+}
+
+.top-text p {
+    font-size: 23px;
+    color: #d9a5c9;
+    margin-top: 10px;
+}
+
+/* PIXEL BOUQUET */
+
+.bouquet-container {
+    width: min(85vw, 390px);
+    height: min(95vw, 430px);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: bouquetFloat 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 18px rgba(255,105,190,.3));
+}
+
+@keyframes bouquetFloat {
+    0%,100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(-12px) rotate(1deg); }
+}
+
+#bouquet {
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* GLOW */
+
+.glow {
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: rgba(255, 91, 184, .12);
+    filter: blur(65px);
+    animation: glowPulse 3s infinite alternate;
+}
+
+@keyframes glowPulse {
+    from { opacity: .3; transform: scale(.8); }
+    to { opacity: .9; transform: scale(1.2); }
+}
+
+/* BOTTOM WORDS */
+
+.bottom-text {
+    text-align: center;
+    z-index: 3;
+    margin-top: 12px;
+    color: #ff9bd6;
+    text-shadow: 0 0 10px #ff5fb8;
+}
+
+.bottom-text h2 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(10px, 2.7vw, 14px);
+    line-height: 2;
+}
+
+.bottom-text p {
+    font-size: 25px;
+    margin-top: 7px;
+    color: #ffd3eb;
+}
+
+/* BUTTON */
+
+.open-button {
+    z-index: 12;
+    margin-top: 25px;
+    padding: 14px 22px;
+    border: 2px solid #ff9bd6;
+    background: rgba(255, 111, 189, .12);
+    color: #ffd5eb;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255,105,190,.3);
+    transition: .3s;
+}
+
+.open-button:hover {
+    background: #ff8bcb;
+    color: #160b19;
+    box-shadow: 0 0 30px #ff8bcb;
+    transform: translateY(-3px);
+}
+
+/* SECOND PAGE */
+
+.letter-title {
+    z-index: 3;
+    font-family: 'Press Start 2P', monospace;
+    color: #ffaddc;
+    text-align: center;
+    font-size: clamp(12px, 3vw, 17px);
+    line-height: 2;
+    margin-bottom: 25px;
+    text-shadow: 0 0 12px #ff66bc;
+}
+
+.letter {
+    position: relative;
+    z-index: 3;
+    width: min(90%, 480px);
+    padding: 28px 23px;
+    background: rgba(255, 188, 224, .07);
+    border: 2px solid rgba(255, 157, 211, .65);
+    box-shadow: 0 0 25px rgba(255, 91, 184, .15);
+    backdrop-filter: blur(5px);
+    animation: letterGlow 3s infinite alternate;
+}
+
+@keyframes letterGlow {
+    from { box-shadow: 0 0 10px #a94b86; }
+    to { box-shadow: 0 0 27px #ff83c8; }
+}
+
+.letter h2 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+    color: #ffaddc;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+.letter p {
+    font-size: 23px;
+    line-height: 1.5;
+    color: #ffe5f2;
+    margin-bottom: 16px;
+}
+
+.signature {
+    color: #ff9bd6 !important;
+    margin-top: 24px;
+}
+
+/* PIXEL CATS */
+
+.cat-area {
+    position: absolute;
+    bottom: 12px;
+    width: 100%;
+    height: 65px;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.pixel-cat {
+    position: absolute;
+    bottom: 4px;
+    width: 48px;
+    height: 38px;
+    image-rendering: pixelated;
+    animation: walk 12s linear infinite;
+}
+
+.pixel-cat.second {
+    animation-duration: 16s;
+    animation-delay: -7s;
+    bottom: 2px;
+    transform: scale(.8);
+}
+
+@keyframes walk {
+    from { left: -60px; }
+    to { left: 110%; }
+}
+
+.cat-body {
+    position: absolute;
+    width: 24px;
+    height: 16px;
+    background: #f3b4d7;
+    left: 12px;
+    top: 13px;
+    box-shadow:
+      -8px 0 #f3b4d7,
+      8px 0 #f3b4d7,
+      0 -8px #f3b4d7;
+}
+
+.cat-ear {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #f3b4d7;
+    top: 5px;
+    left: 12px;
+    box-shadow: 16px 0 #f3b4d7;
+}
+
+.cat-eye {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #352036;
+    top: 16px;
+    left: 19px;
+    box-shadow: 11px 0 #352036;
+}
+
+.cat-leg {
+    position: absolute;
+    width: 7px;
+    height: 9px;
+    background: #d88eb9;
+    top: 29px;
+    left: 13px;
+    animation: legs .3s infinite alternate;
+    box-shadow: 15px 0 #d88eb9;
+}
+
+@keyframes legs {
+    from { transform: translateY(0); }
+    to { transform: translateY(-4px); }
+}
+
+.back-button {
+    z-index: 12;
+    margin-top: 25px;
+    border: 1px solid #ff9bd6;
+    padding: 12px 18px;
+    background: transparent;
+    color: #ffb9df;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    cursor: pointer;
+}
+
+.back-button:hover {
+    background: #ff9bd6;
+    color: #160b19;
+}
+
+@media(max-height: 700px) {
+    .bouquet-container {
+        height: 320px;
+    }
+    .letter {
+        padding: 18px;
+    }
+    .letter p {
+        font-size: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FIRST PAGE -->
+
+<section class="page active" id="page1">
+
+    <div class="stars" id="stars1"></div>
+    <div class="scanlines"></div>
+
+    <div class="top-text">
+        <h1>a little something<br>just for you...</h1>
+        <p>made with appreciation.</p>
+    </div>
+
+    <div class="bouquet-container">
+        <div class="glow"></div>
+        <canvas id="bouquet" width="100" height="110"></canvas>
+    </div>
+
+    <div class="bottom-text">
+        <h2>YOU DESERVE ALL THE FLOWERS.</h2>
+        <p>Thank you for being wonderful.</p>
+    </div>
+
+    <button class="open-button" onclick="openLetter()">
+        OPEN YOUR LETTER →
+    </button>
+
+</section>
+
+
+<!-- SECOND PAGE -->
+
+<section class="page" id="page2">
+
+    <div class="stars" id="stars2"></div>
+    <div class="scanlines"></div>
+
+    <h1 class="letter-title">
+        A LETTER OF<br>APPRECIATION
+    </h1>
+
+    <div class="letter">
+
+        <h2>Dear You,</h2>
+
+        <p>
+            I just wanted to take a moment to express
+            how much I appreciate you.
+        </p>
+
+        <p>
+            Thank you for the little things you do,
+            the kindness you share, and the moments
+            that make ordinary days a little more special.
+        </p>
+
+        <p>
+            Sometimes, words aren't enough to explain
+            how grateful someone can be for another
+            person's presence.
+        </p>
+
+        <p>
+            I hope you never forget that your efforts
+            matter, your kindness is appreciated,
+            and you deserve to receive the same
+            goodness you give to others.
+        </p>
+
+        <p>
+            May life bring you beautiful opportunities,
+            peaceful days, and countless reasons
+            to be happy.
+        </p>
+
+        <p class="signature">
+            With sincere appreciation,<br>
+            Someone who appreciates you.
+        </p>
+
+    </div>
+
+    <div class="cat-area">
+
+        <div class="pixel-cat">
+            <div class="cat-ear"></div>
+            <div class="cat-body"></div>
+            <div class="cat-eye"></div>
+            <div class="cat-leg"></div>
+        </div>
+
+        <div class="pixel-cat second">
+            <div class="cat-ear"></div>
+            <div class="cat-body"></div>
+            <div class="cat-eye"></div>
+            <div class="cat-leg"></div>
+        </div>
+
+    </div>
+
+    <button class="back-button" onclick="goBack()">
+        ← BACK TO THE FLOWERS
+    </button>
+
+</section>
+
+
+<script>
+
+/* PAGE NAVIGATION */
+
+function openLetter() {
+    playSound(660);
+    document.getElementById("page1").classList.remove("active");
+    document.getElementById("page2").classList.add("active");
+}
+
+function goBack() {
+    playSound(440);
+    document.getElementById("page2").classList.remove("active");
+    document.getElementById("page1").classList.add("active");
+}
+
+/* PIXEL FLOWERS */
+
+const canvas = document.getElementById("bouquet");
+const ctx = canvas.getContext("2d");
+
+ctx.imageSmoothingEnabled = false;
+
+function pixel(x,y,color,w=4,h=4) {
+    ctx.fillStyle = color;
+    ctx.fillRect(x,y,w,h);
+}
+
+function flower(cx,cy,color) {
+
+    const petals = [
+        [-4,-8], [0,-12], [4,-8],
+        [-8,-4], [8,-4],
+        [-8,4], [8,4],
+        [-4,8], [0,12], [4,8]
+    ];
+
+    petals.forEach(([x,y]) => {
+        pixel(cx+x,cy+y,color,5,5);
+    });
+
+    pixel(cx,cy,"#ffe6a3",5,5);
+}
+
+function drawBouquet() {
+
+    ctx.clearRect(0,0,100,110);
+
+    // FLOWER STEMS
+    pixel(45,35,"#5caa78",4,43);
+    pixel(55,38,"#4c9a68",4,40);
+    pixel(35,43,"#6ab27c",4,35);
+    pixel(65,45,"#4e9e72",4,33);
+    pixel(49,50,"#76bb83",4,30);
+
+    // LEAVES
+    pixel(35,65,"#438a62",9,4);
+    pixel(27,60,"#438a62",5,8);
+    pixel(56,68,"#438a62",9,4);
+    pixel(63,63,"#438a62",5,8);
+    pixel(43,77,"#4e9e72",9,4);
+
+    // WRAPPING PAPER
+    pixel(26,75,"#e7a7c9",48,4);
+    pixel(30,79,"#f3c0dc",40,4);
+    pixel(34,83,"#d98bb9",32,4);
+    pixel(38,87,"#f4c5df",24,4);
+    pixel(43,91,"#d98bb9",14,5);
+    pixel(46,96,"#e9a4ca",7,7);
+
+    // FLOWERS
+    flower(45,25,"#ff83bd");
+    flower(59,28,"#ffb0d7");
+    flower(30,34,"#d879b7");
+    flower(69,38,"#ff90c8");
+    flower(47,45,"#ffb6dc");
+
+    // EXTRA PETAL DETAILS
+    pixel(37,20,"#ffd4e9",4,4);
+    pixel(63,19,"#ffd4e9",4,4);
+    pixel(25,28,"#ffc4df",4,4);
+    pixel(73,32,"#ffd4e9",4,4);
+
+}
+
+drawBouquet();
+
+/* SPARKLE EFFECT */
+
+function createStars(id) {
+
+    const container = document.getElementById(id);
+
+    for(let i=0;i<65;i++) {
+
+        const star = document.createElement("div");
+
+        star.className = "star";
+
+        star.style.left = Math.random()*100+"%";
+        star.style.top = Math.random()*100+"%";
+        star.style.animationDelay = Math.random()*3+"s";
+        star.style.animationDuration = (1+Math.random()*3)+"s";
+
+        container.appendChild(star);
+    }
+}
+
+createStars("stars1");
+createStars("stars2");
+
+/* FLOATING PARTICLES */
+
+function particle() {
+
+    const p = document.createElement("div");
+
+    p.style.position = "fixed";
+    p.style.width = "4px";
+    p.style.height = "4px";
+    p.style.background = "#ff9bd6";
+    p.style.boxShadow = "0 0 10px #ff72c4";
+    p.style.left = Math.random()*100+"vw";
+    p.style.bottom = "-10px";
+    p.style.zIndex = "2";
+    p.style.pointerEvents = "none";
+
+    document.body.appendChild(p);
+
+    const duration = 4000 + Math.random()*4000;
+
+    const start = performance.now();
+
+    function animate(now) {
+
+        const progress = (now-start)/duration;
+
+        if(progress >= 1) {
+            p.remove();
+            return;
+        }
+
+        p.style.bottom = (progress*110)+"vh";
+        p.style.opacity = 1-progress;
+        p.style.transform =
+          `translateX(${Math.sin(progress*10)*30}px)`;
+
+        requestAnimationFrame(animate);
+    }
+
+    requestAnimationFrame(animate);
+}
+
+setInterval(particle,250);
+
+/* SOUND EFFECTS */
+
+let audioContext;
+
+function playSound(frequency) {
+
+    try {
+
+        audioContext = audioContext ||
+            new (window.AudioContext || window.webkitAudioContext)();
+
+        if(audioContext.state === "suspended") {
+            audioContext.resume();
+        }
+
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(
+            frequency,
+            audioContext.currentTime
+        );
+
+        oscillator.frequency.exponentialRampToValueAtTime(
+            frequency*1.5,
+            audioContext.currentTime+.15
+        );
+
+        gain.gain.setValueAtTime(
+            .08,
+            audioContext.currentTime
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            .001,
+            audioContext.currentTime+.3
+        );
+
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+
+        oscillator.start();
+        oscillator.stop(audioContext.currentTime+.3);
+
+    } catch(error) {
+        console.log("Audio unavailable");
+    }
+}
+
+</script>
+
+</body>
+</html>
